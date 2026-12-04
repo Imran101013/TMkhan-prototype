@@ -1,38 +1,79 @@
-=== TMKhan Builders & Developers ===
+=== TMKhan Builders & Developers — homepage prototype ===
 
-A one-page landing theme for TMKhan Builders & Developers.
-Requires WordPress 6.0+ and PHP 7.4+.
+A static prototype of the TMKhan Builders & Developers homepage, in three
+design directions to compare side by side. There is no build step and no
+server code: each page is one HTML file styled with the Tailwind CDN.
+The site is published with GitHub Pages from the main branch.
 
-== Install ==
+== Pages ==
 
-1. WordPress admin › Appearance › Themes › Add New › Upload Theme.
-2. Choose tmkhan-theme.zip, click Install Now, then Activate.
-3. The landing page appears on the home page automatically.
-   (To show it on another page instead, edit that page and pick the
-   "TMKhan Landing Page" template.)
+index.html       Main direction. Navy, ivory and brass; Cormorant Garamond
+                 and Manrope, self-hosted. Hero film, track record, about,
+                 projects, expertise, facts, and a contact section with an
+                 enquiry form.
+index1.html      "Built on experience." Georgia and Arial; project photos
+                 come from Unsplash.
+index2.html      "Built on Experience. Driven by Vision. Defined by Trust."
+                 Built on a design-token system; fonts and icons from Google
+                 Fonts (DM Serif Display, Cabin, DM Mono, Material Symbols);
+                 project photos hot-linked from googleusercontent.com.
+img-assets.html  Logo gallery: every logo option on one page, click to enlarge.
 
-== Set up (Appearance › Customize) ==
+Each page trials a different logo in its header and footer. A bar at the top
+of every page links all four, for switching between them in the browser.
 
-* TMKhan Landing Page › Contact details — office address, phone, email, office hours.
-  Empty fields are hidden on the live site.
-* TMKhan Landing Page › Enquiry form — where enquiries are emailed
-  (defaults to the site admin email). To use Contact Form 7, WPForms or
-  similar instead, paste the plugin's shortcode here.
-* TMKhan Landing Page › Project photos & links — a photo and optional link
-  for each of the four projects, plus an optional hero image that replaces
-  the masterplan drawing.
-* Site Identity — upload a Site Icon (use assets/img/tmkhan-site-icon-512.png
-  from the logo pack). The built-in SVG favicon is used until you do.
-  The header already shows the TMKhan logo; uploading a Logo here replaces it.
-* Menus — optional. Without a menu, the header links to the page sections.
-  For custom menus, use links like  /#about  /#projects  /#expertise  /#contact
+== Run it locally ==
 
-== Email delivery ==
+Serve the folder, then open http://localhost:8000:
 
-The built-in form uses wp_mail(). Many hosts need an SMTP plugin
-(e.g. WP Mail SMTP) for mail to arrive reliably.
+  python -m http.server 8000
+
+An internet connection is needed: Tailwind loads from its CDN, and
+index1.html and index2.html load images (and index2 fonts) from other sites.
+
+== Enquiry forms ==
+
+Not connected. Nothing is sent anywhere.
+  index.html   checks a name was entered, then says the preview doesn't send.
+  index2.html  shows a confirmation and clears the form.
+Connect them to a real endpoint before launch.
+
+== Files ==
+
+assets/fonts/      Cinzel, Cormorant Garamond and Manrope (woff2) and licences
+assets/img/        Logo options, transparent cut-outs, favicon
+assets/img/film/   Stills used on index.html
+assets/video/      The films the pages play, with their poster frames
+TMKhan-logo-pack/  Logo source pack: wordmarks, marks, app and site icons
+                   (SVG and PNG)
+style.css          @font-face rules only; no page links to it
+
+== Videos ==
+
+The pages play web-sized copies, made from full-size masters:
+
+  assets/video/tmkhan-aerial-landscape.mp4  1920×1080, 25 fps, ~3 Mbps
+      from "top view 1080p.mp4" (339 MB)
+  assets/video/tmkhan-portrait.mp4           720×1280, 25 fps, ~2 Mbps
+      from "For SMD.mp4" (130 MB)
+
+The masters are not in git (they are listed in .gitignore). Keep them backed
+up somewhere else, such as a shared drive.
+
+Both are muted with no audio track, and have their index at the front of the
+file so playback starts before the download finishes. They are stored as
+regular git files, not Git LFS: GitHub Pages serves LFS files as pointer
+text, so the films would not play. GitHub rejects any file over 100 MB.
+
+To replace a film, re-encode the master to the same settings, for example:
+
+  ffmpeg -i "top view 1080p.mp4" -vf scale=1920:1080 -r 25 -c:v libx264 \
+    -b:v 3M -an -movflags +faststart assets/video/tmkhan-aerial-landscape.mp4
+
+then replace the matching -poster.jpg frame.
 
 == Credits ==
 
-Fonts: Cinzel, Cormorant Garamond and Manrope, SIL Open Font License 1.1 (assets/fonts/OFL-*.txt),
-self-hosted — no requests to Google Fonts.
+Fonts: Cinzel, Cormorant Garamond and Manrope, SIL Open Font License 1.1
+(assets/fonts/OFL-*.txt), self-hosted. index2.html loads its own fonts from
+Google Fonts.
